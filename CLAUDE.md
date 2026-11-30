@@ -16,7 +16,7 @@ npm run preview
 - **Static-first.** Almost everything is plain `.astro` and ships zero JS.
 - **One React island:** `src/components/HeroViz.jsx` (the animated hero
   illustration) — uses `requestAnimationFrame`, mounted with `client:load`.
-- **No router / no CMS.** Two pages, file-based routing.
+- **No router / no CMS.** Three pages (home, pricing, contact), file-based routing.
 
 ## Where things live
 | Path | Purpose |
@@ -28,6 +28,7 @@ npm run preview
 | `src/layouts/Base.astro` | `<head>`, Google Fonts, and the reveal-on-scroll script. |
 | `src/pages/index.astro` | Landing page (hero, right-sized, who it's for, CTA). |
 | `src/pages/pricing.astro` | Pricing page (beta plans + FAQ). Plan data lives in `src/consts.js` (`PLANS`, `FAQS`). |
+| `src/pages/contact.astro` | Contact page (who should reach out: customers, cloud providers, businesses; then email + LinkedIn cards). Values from `CONTACT_EMAIL` and `LINKS.linkedin` in `src/consts.js`. |
 | `src/pages/_follow.astro` | Follow page (social cards) — hidden. |
 | `src/components/` | `Nav`, `Footer`, `SocialCard`, `FitMeter`, `AppLink` (static) + `HeroViz.jsx` (island). |
 
