@@ -1,5 +1,6 @@
 ---
 import AppLink from './AppLink.astro';
+import { CONTACT_EMAIL, LINKS } from '../consts.js';
 ---
 <footer class="foot">
   <div class="foot-left">
@@ -10,6 +11,8 @@ import AppLink from './AppLink.astro';
   <div class="foot-links">
     <a href="/#how">product</a>
     <a href="/pricing">pricing</a>
+    <a href={LINKS.linkedin} target="_blank" rel="noopener">linkedin ↗</a>
+    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
     {/* follow page hidden until channels are live — re-enable to restore */}
     {/* <a href="/follow">follow</a> */}
     <AppLink variant="text" />

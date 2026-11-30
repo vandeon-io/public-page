@@ -6,9 +6,12 @@ export const APP_LIVE = false;
 
 export const LINKS = {
   app:      'https://app.vandeon.io',   // the actual Vandeon web app
-  linkedin: '#',   // LinkedIn company page
+  linkedin: 'https://www.linkedin.com/company/vandeon',   // LinkedIn company page
   telegram: '#',   // Telegram channel
 };
+
+// Public inbox for questions and enquiries (footer + Organization JSON-LD).
+export const CONTACT_EMAIL = 'hello@vandeon.io';
 
 // ── Pricing (beta) ──────────────────────────────────────────────────────────
 // Source: "Vandeon Pricing: Beta Release (v1)" doc. ALL PRICES ARE PLACEHOLDERS.

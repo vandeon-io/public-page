@@ -24,7 +24,7 @@ Pages, S3, …). No server required.
 
 | Path | What |
 |------|------|
-| `src/consts.js` | **Edit your links here** (app / LinkedIn / Telegram), the social-platform copy, and SEO defaults. |
+| `src/consts.js` | **Edit your links here** (app / LinkedIn / Telegram), the contact email (`CONTACT_EMAIL`), the social-platform copy, and SEO defaults. |
 | `src/styles/tokens.css` | **Design tokens — the single source of truth** (color, type, radii, motion). |
 | `src/styles/global.css` | Component styling (imports `tokens.css`). |
 | `docs/design-system.md` | UI implementation guide for the site and the app. Brand identity (voice, logo, color meaning) lives in the Vandeon design system artifact; token values in `tokens.css`. |
@@ -81,6 +81,6 @@ links in `Nav.astro`, `Footer.astro`, and the CTA in `index.astro`.
 
 ## Outstanding (content)
 
-Real values still needed in `src/consts.js`: `LINKS.linkedin` and `LINKS.telegram`
-(both `#`), plus the real handles in `PLATFORMS`. `LINKS.app` points to
+Real values still needed in `src/consts.js`: `LINKS.telegram` (`#`) and its real
+handle in `PLATFORMS`. `LINKS.linkedin` is set to the company page. `LINKS.app` points to
 `https://app.vandeon.io`, but app links show "coming soon" until `APP_LIVE` is set to `true`.

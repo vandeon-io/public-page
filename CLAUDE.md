@@ -21,7 +21,7 @@ npm run preview
 ## Where things live
 | Path | Purpose |
 |------|---------|
-| `src/consts.js` | **Single source of truth** for links (app/LinkedIn/Telegram) and social-platform copy. Edit here. |
+| `src/consts.js` | **Single source of truth** for links (app/LinkedIn/Telegram), the contact email (`CONTACT_EMAIL`), and social-platform copy. Edit here. |
 | `src/styles/tokens.css` | **Single source of truth for design tokens** (color, type, radii, motion). Imported by `global.css`; the app vendors a copy of this file. Edit values here only. |
 | `src/styles/global.css` | Component styles (imports `tokens.css`). |
 | `docs/design-system.md` | UI implementation guide (rules, component CSS, forms, tables, states, Tailwind) for the site and the app. |
@@ -47,7 +47,7 @@ npm run preview
 
 ## Outstanding content (not design)
 Placeholders to replace in `src/consts.js`:
-- Real URLs: `LINKS.app`, `LINKS.linkedin`, `LINKS.telegram` (all `#`).
+- Real URL: `LINKS.telegram` (`#`). `LINKS.linkedin` is set; `LINKS.app` shows "coming soon" until `APP_LIVE`.
 - Real handles (currently `/company/vandeon`, `@vandeon`).
 - Logo: the converging-nodes mark (inline SVG in `Nav.astro`; `public/favicon.svg`; app icons from `scripts/gen-og.mjs`).
 

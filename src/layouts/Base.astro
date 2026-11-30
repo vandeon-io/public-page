@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SEO, LINKS } from '../consts.js';
+import { SEO, LINKS, CONTACT_EMAIL } from '../consts.js';
 
 const {
   title,
@@ -25,6 +25,7 @@ const jsonLd = {
   description:
     'Vandeon puts your entire app online, sized to what it needs, and keeps it running the right way.',
   logo: new URL('/favicon.svg', Astro.site).href,
+  email: CONTACT_EMAIL,
   sameAs: [LINKS.linkedin, LINKS.telegram].filter((u) => u && u !== '#'),
 };
 ---
