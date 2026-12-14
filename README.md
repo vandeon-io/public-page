@@ -84,4 +84,5 @@ links in `Nav.astro`, `Footer.astro`, and the CTA in `index.astro`.
 
 Real values still needed in `src/consts.js`: `LINKS.telegram` (`#`) and its real
 handle in `PLATFORMS`. `LINKS.linkedin` is set to the company page. `LINKS.app` points to
-`https://app.vandeon.io`, but app links show "coming soon" until `APP_LIVE` is set to `true`.
+`https://app.vandeon.io` and is live (`APP_LIVE = true`); set it to `false` to show
+"coming soon" on every app link instead.

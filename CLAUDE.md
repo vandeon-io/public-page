@@ -44,11 +44,11 @@ npm run preview
 - **Do NOT reintroduce the "tweaks panel"** — it was a design-exploration tool from the prototype, intentionally omitted from production.
 - Keep components static `.astro` unless they genuinely need client interactivity; only add `client:*` directives when necessary.
 - Add new design values as CSS custom properties in `tokens.css`, not inline.
-- **App links:** every "launch app" goes through `AppLink.astro`. While `APP_LIVE = false` in `src/consts.js` they render "coming soon"; set it to `true` at launch.
+- **App links:** every "launch app" goes through `AppLink.astro`. `APP_LIVE` in `src/consts.js` is `true` (the app is live); setting it to `false` turns every app link back into "coming soon".
 
 ## Outstanding content (not design)
 Placeholders to replace in `src/consts.js`:
-- Real URL: `LINKS.telegram` (`#`). `LINKS.linkedin` is set; `LINKS.app` shows "coming soon" until `APP_LIVE`.
+- Real URL: `LINKS.telegram` (`#`). `LINKS.linkedin` and `LINKS.app` are set and live.
 - Real handles (currently `/company/vandeon`, `@vandeon`).
 - Logo: the converging-nodes mark (inline SVG in `Nav.astro`; `public/favicon.svg`; app icons from `scripts/gen-og.mjs`).
 
