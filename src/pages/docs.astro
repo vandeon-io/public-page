@@ -3,32 +3,44 @@ import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 
-// Source for "Supported tech": vd-mono/SUPPORTED_STACKS.md (app stacks) and the
-// vd-mono code (Vercel, PostgreSQL, connected accounts). Lists only what works
-// today; keep it in step when the app's support changes.
+// Sources: vd-mono/SUPPORTED_STACKS.md (app stacks) and the vd-mono code
+// (Vercel, PostgreSQL, connected platforms). Lists only what works today; keep
+// it in step when the app's support changes.
 const toc = [
-  { id: 'at-a-glance', label: 'At a glance' },
-  { id: 'how-it-reads', label: 'How Vandeon reads your repo' },
-  { id: 'docker', label: 'Docker' },
-  { id: 'nodejs', label: 'Node.js' },
-  { id: 'python', label: 'Python (FastAPI)' },
-  { id: 'ports-env', label: 'Ports and env vars' },
-  { id: 'vercel', label: 'Vercel' },
-  { id: 'postgresql', label: 'PostgreSQL' },
+  {
+    id: 'technology', label: 'Technology',
+    items: [
+      { id: 'at-a-glance', label: 'At a glance' },
+      { id: 'how-it-reads', label: 'How Vandeon reads your repo' },
+      { id: 'docker', label: 'Docker' },
+      { id: 'nodejs', label: 'Node.js' },
+      { id: 'python', label: 'Python (FastAPI)' },
+      { id: 'ports-env', label: 'Ports and env vars' },
+      { id: 'vercel', label: 'Vercel' },
+    ],
+  },
+  {
+    id: 'database', label: 'Database',
+    items: [{ id: 'postgresql', label: 'PostgreSQL' }],
+  },
 ];
 
-const glance = [
+const platforms = [
   { k: 'code', t: 'GitHub', b: 'Vandeon deploys from your repositories, at the exact commit you choose.' },
   { k: 'servers', t: 'DigitalOcean', b: 'Apps and databases run on servers (droplets) in your own account.' },
   { k: 'web apps', t: 'Vercel', b: 'Web apps can deploy to a Vercel project in your own account.' },
-  { k: 'domains', t: 'Cloudflare', b: "Vandeon sets your domain's records in Cloudflare, or you point your own DNS." },
-  { k: 'app stacks', t: 'Docker · Node.js · Python', b: 'Any app with a Dockerfile, Node.js apps, and FastAPI apps.' },
-  { k: 'databases', t: 'PostgreSQL', b: 'Runs on a server in your account, private to your project by default.' },
+  { k: 'domains', t: 'Cloudflare', b: "Vandeon sets your domain's records, or you point your own DNS." },
+];
+
+const stacks = [
+  { k: 'any language', t: 'Docker', b: 'Any app with a Dockerfile.' },
+  { k: 'javascript', t: 'Node.js', b: 'Express, Fastify, Next.js, Remix and Vite apps.' },
+  { k: 'python', t: 'FastAPI', b: 'Installed with uv, pipenv or pip.' },
 ];
 ---
 <Base
-  title="Vandeon docs — supported tech"
-  description="What Vandeon supports today: GitHub, DigitalOcean, Vercel and Cloudflare; Docker, Node.js (Express, Next.js, Remix, Vite) and Python FastAPI apps; PostgreSQL databases."
+  title="Vandeon docs — supported technology and databases"
+  description="What Vandeon supports today. Technology: GitHub, DigitalOcean, Vercel and Cloudflare; Docker, Node.js (Express, Next.js, Remix, Vite) and Python FastAPI apps. Database: PostgreSQL."
 >
   <div data-screen-label="05 Docs">
     <div class="wrap">
@@ -42,18 +54,34 @@ const glance = [
 
       <div class="docs reveal in">
         <nav class="docs-toc" aria-label="On this page">
-          <a class="docs-toc-h" href="#supported-tech">Supported tech</a>
-          {toc.map((t) => <a href={`#${t.id}`}>{t.label}</a>)}
+          {toc.map((g) => (
+            <div class="docs-toc-group">
+              <a class="docs-toc-h" href={`#${g.id}`}>{g.label}</a>
+              {g.items.map((t) => <a href={`#${t.id}`}>{t.label}</a>)}
+            </div>
+          ))}
         </nav>
 
         <article class="doc">
-          <section id="supported-tech">
-            <h2>Supported tech</h2>
-            <p>What Vandeon can connect to, deploy and run today.</p>
+          <section id="technology" class="doc-segment">
+            <span class="doc-segment-tag">01 · technology</span>
+            <h2>Technology</h2>
+            <p>The platforms Vandeon connects to, and the app stacks it can build and run today.</p>
 
             <h3 id="at-a-glance">At a glance</h3>
+            <span class="doc-glance-label">platforms</span>
             <div class="doc-glance">
-              {glance.map((g) => (
+              {platforms.map((g) => (
+                <div class="doc-glance-item">
+                  <span class="doc-glance-k">{g.k}</span>
+                  <span class="doc-glance-t">{g.t}</span>
+                  <p>{g.b}</p>
+                </div>
+              ))}
+            </div>
+            <span class="doc-glance-label">app stacks</span>
+            <div class="doc-glance is-three">
+              {stacks.map((g) => (
                 <div class="doc-glance-item">
                   <span class="doc-glance-k">{g.k}</span>
                   <span class="doc-glance-t">{g.t}</span>
@@ -161,9 +189,15 @@ const glance = [
               <li>Vandeon creates the project and deploys the exact commit you choose, so an update can be undone.</li>
               <li>Env vars you set in Vandeon go to Vercel first, and are saved in Vandeon once Vercel accepts them. Its next build uses them.</li>
             </ul>
+          </section>
+
+          <section id="database" class="doc-segment">
+            <span class="doc-segment-tag">02 · database</span>
+            <h2>Database</h2>
+            <p>The databases Vandeon can set up and run for your app today.</p>
 
             <h3 id="postgresql">PostgreSQL</h3>
-            <p>Databases run PostgreSQL on a DigitalOcean server in your account.</p>
+            <p>Vandeon installs and runs PostgreSQL on a DigitalOcean server in your account.</p>
             <ul>
               <li>Private by default: only your project's servers in the same region reach it, over the private network. You can make it public.</li>
               <li>

@@ -399,10 +399,11 @@ a.social:hover .social-go { color: var(--accent); transform: translateX(2px); }
 .docs { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 64px; padding-bottom: 96px; }
 .docs-toc {
   position: sticky; top: 24px; align-self: start;
-  display: flex; flex-direction: column; gap: 10px;
+  display: flex; flex-direction: column; gap: 26px;
   font-family: var(--mono); font-size: 12.5px;
   padding-left: 14px; border-left: 1px solid var(--line);
 }
+.docs-toc-group { display: flex; flex-direction: column; gap: 10px; }
 .docs-toc a { color: var(--fg-dim); transition: color var(--t-fast); }
 .docs-toc a:hover { color: var(--fg); }
 .docs-toc .docs-toc-h { color: var(--fg); font-weight: 600; margin-bottom: 4px; }
@@ -420,7 +421,13 @@ a.social:hover .social-go { color: var(--accent); transform: translateX(2px); }
   background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-sm);
   padding: 1px 5px; overflow-wrap: anywhere;
 }
-.doc-glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+/* each top-level segment (Technology, Database) opens with a tag + dashed rule */
+.doc-segment + .doc-segment { margin-top: 88px; padding-top: 56px; border-top: 1px dashed var(--line); }
+.doc-segment-tag { display: block; font-family: var(--mono); font-size: 12px; color: var(--fg-dimmer); letter-spacing: 0.04em; margin-bottom: 10px; }
+.doc-glance-label { display: block; font-family: var(--mono); font-size: 12px; color: var(--fg-dim); margin: 0 0 10px; }
+.doc-glance-label ~ .doc-glance-label { margin-top: 22px; }
+.doc-glance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.doc-glance.is-three { grid-template-columns: repeat(3, 1fr); }
 .doc-glance-item { background: var(--bg-card); padding: 22px 20px; display: flex; flex-direction: column; gap: 8px; }
 .doc-glance-k { font-family: var(--mono); font-size: 11px; color: var(--fg-dim); letter-spacing: 0.08em; text-transform: uppercase; }
 .doc-glance-t { font-size: 18px; font-weight: 500; letter-spacing: -0.015em; color: var(--fg); }
@@ -467,7 +474,8 @@ a.social { cursor: pointer; }
   .fits, .tiers, .plans, .contact-grid, .contact-reasons { grid-template-columns: 1fr; }
   .docs { grid-template-columns: 1fr; gap: 40px; }
   .docs-toc { position: static; }
-  .doc-glance { grid-template-columns: repeat(2, 1fr); }
+  .doc-glance, .doc-glance.is-three { grid-template-columns: repeat(2, 1fr); }
+  .doc-glance.is-three > :last-child { grid-column: 1 / -1; }
   .section { padding: 72px 0; }
 }
 @media (max-width: 720px) {
@@ -491,8 +499,9 @@ a.social { cursor: pointer; }
   .social { min-height: 0; padding: 28px 24px 26px; }
   .contact-card { padding: 28px 24px 26px; }
   .contact-section { padding-bottom: 56px; }
-  .doc-glance { grid-template-columns: 1fr; }
+  .doc-glance, .doc-glance.is-three { grid-template-columns: 1fr; }
   .docs { padding-bottom: 56px; }
+  .doc-segment + .doc-segment { margin-top: 64px; padding-top: 44px; }
 }
 @media (max-width: 480px) {
   .nav-brand span { display: none; }

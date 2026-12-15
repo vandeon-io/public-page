@@ -32,7 +32,7 @@ Pages, S3, …). No server required.
 | `src/layouts/Base.astro` | `<head>`: SEO meta (canonical, Open Graph, Twitter, JSON-LD), fonts, reveal-on-scroll script. |
 | `src/pages/index.astro` | Landing page (hero, right-sized, who it's for, CTA). |
 | `src/pages/pricing.astro` | Pricing page (beta plans + FAQ); plan data in `src/consts.js`. |
-| `src/pages/docs.astro` | Docs page ("Supported tech": what the app supports today). |
+| `src/pages/docs.astro` | Docs page: what the app supports today, in two segments (Technology, Database). |
 | `src/pages/contact.astro` | Contact page (who should reach out, then email + LinkedIn); values from `src/consts.js`. |
 | `src/pages/_follow.astro` | Follow page (social cards) — **currently hidden** (see below). |
 | `src/components/` | Nav, Footer, SocialCard, FitMeter, AppLink (static) + HeroViz (React island). |
