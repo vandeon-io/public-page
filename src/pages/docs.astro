@@ -4,14 +4,16 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 
 // Sources: vd-mono/SUPPORTED_STACKS.md (app stacks) and the vd-mono code
-// (Vercel, PostgreSQL, connected platforms). Lists only what works today; keep
-// it in step when the app's support changes.
+// (GitHub, Vercel, PostgreSQL). Lists only what works today; keep it in step
+// when the app's support changes.
 const toc = [
+  {
+    id: 'code-hosting', label: 'Code hosting',
+    items: [{ id: 'github', label: 'GitHub' }],
+  },
   {
     id: 'technology', label: 'Technology',
     items: [
-      { id: 'at-a-glance', label: 'At a glance' },
-      { id: 'how-it-reads', label: 'How Vandeon reads your repo' },
       { id: 'docker', label: 'Docker' },
       { id: 'nodejs', label: 'Node.js' },
       { id: 'python', label: 'Python (FastAPI)' },
@@ -24,23 +26,10 @@ const toc = [
     items: [{ id: 'postgresql', label: 'PostgreSQL' }],
   },
 ];
-
-const platforms = [
-  { k: 'code', t: 'GitHub', b: 'Vandeon deploys from your repositories, at the exact commit you choose.' },
-  { k: 'servers', t: 'DigitalOcean', b: 'Apps and databases run on servers (droplets) in your own account.' },
-  { k: 'web apps', t: 'Vercel', b: 'Web apps can deploy to a Vercel project in your own account.' },
-  { k: 'domains', t: 'Cloudflare', b: "Vandeon sets your domain's records, or you point your own DNS." },
-];
-
-const stacks = [
-  { k: 'any language', t: 'Docker', b: 'Any app with a Dockerfile.' },
-  { k: 'javascript', t: 'Node.js', b: 'Express, Fastify, Next.js, Remix and Vite apps.' },
-  { k: 'python', t: 'FastAPI', b: 'Installed with uv, pipenv or pip.' },
-];
 ---
 <Base
-  title="Vandeon docs — supported technology and databases"
-  description="What Vandeon supports today. Technology: GitHub, DigitalOcean, Vercel and Cloudflare; Docker, Node.js (Express, Next.js, Remix, Vite) and Python FastAPI apps. Database: PostgreSQL."
+  title="Vandeon docs — supported code hosting, technology and databases"
+  description="What Vandeon supports today. Code hosting: GitHub. Technology: Docker, Node.js (Express, Next.js, Remix, Vite) and Python FastAPI apps, on DigitalOcean or Vercel. Database: PostgreSQL."
 >
   <div data-screen-label="05 Docs">
     <div class="wrap">
@@ -63,53 +52,34 @@ const stacks = [
         </nav>
 
         <article class="doc">
+          <p class="doc-intro">
+            This doc covers what Vandeon supports today, in three parts. <strong>Code hosting</strong> is where Vandeon
+            gets your app's code. <strong>Technology</strong> is the app stacks it can build and run, and where they run.
+            <strong>Database</strong> is the databases it can set up and run for your app.
+          </p>
+
+          <section id="code-hosting" class="doc-segment">
+            <span class="doc-segment-tag">01 · code hosting</span>
+            <h2>Code hosting</h2>
+            <p>Vandeon deploys your app's code from GitHub.</p>
+
+            <h3 id="github">GitHub</h3>
+            <p>Connect your GitHub account, and Vandeon deploys from your repositories at the exact commit you choose.</p>
+          </section>
+
           <section id="technology" class="doc-segment">
-            <span class="doc-segment-tag">01 · technology</span>
+            <span class="doc-segment-tag">02 · technology</span>
             <h2>Technology</h2>
-            <p>The platforms Vandeon connects to, and the app stacks it can build and run today.</p>
-
-            <h3 id="at-a-glance">At a glance</h3>
-            <span class="doc-glance-label">platforms</span>
-            <div class="doc-glance">
-              {platforms.map((g) => (
-                <div class="doc-glance-item">
-                  <span class="doc-glance-k">{g.k}</span>
-                  <span class="doc-glance-t">{g.t}</span>
-                  <p>{g.b}</p>
-                </div>
-              ))}
-            </div>
-            <span class="doc-glance-label">app stacks</span>
-            <div class="doc-glance is-three">
-              {stacks.map((g) => (
-                <div class="doc-glance-item">
-                  <span class="doc-glance-k">{g.k}</span>
-                  <span class="doc-glance-t">{g.t}</span>
-                  <p>{g.b}</p>
-                </div>
-              ))}
-            </div>
-
-            <h3 id="how-it-reads">How Vandeon reads your repo</h3>
             <p>
-              Before each deploy, Vandeon reads your repo on GitHub at the commit it's about to deploy and works out
-              how to build and start it. You see this plan, the <strong>run recipe</strong>, on the module's page before
-              the first deploy. Vandeon checks the repo before it creates any server.
+              The app stacks Vandeon can build and run today. Apps run on DigitalOcean servers (droplets) in your own
+              account, and web apps can also deploy to Vercel.
             </p>
-            <p>It looks at the files in the repo root, in this order. The first match wins, so a Dockerfile takes priority.</p>
-            <div class="doc-table-wrap">
-              <table class="doc-table">
-                <thead><tr><th>Order</th><th>Vandeon finds</th><th>Stack</th></tr></thead>
-                <tbody>
-                  <tr><td>1</td><td><code>Dockerfile</code></td><td>Docker</td></tr>
-                  <tr><td>2</td><td><code>package.json</code></td><td>Node.js</td></tr>
-                  <tr><td>3</td><td><code>requirements.txt</code>, <code>Pipfile</code> or <code>uv.lock</code>, with <code>fastapi</code> as a dependency</td><td>Python (FastAPI)</td></tr>
-                </tbody>
-              </table>
-            </div>
 
             <h3 id="docker">Docker</h3>
-            <p>Found by a <code>Dockerfile</code> in the repo root. Use it to deploy any language or framework.</p>
+            <p>
+              Found by a <code>Dockerfile</code> in the repo root, which takes priority over the other stacks. Use it to
+              deploy any language or framework.
+            </p>
             <ul>
               <li>Built with <code>docker build -t $APP_NAME .</code> and started with the image's own <code>CMD</code>, with your env vars.</li>
               <li>The app's port inside the container is your <code>PORT</code> if you set one, else the image's first <code>EXPOSE</code>, else the port Vandeon gives. If the app listens on another port, Vandeon finds it and uses that one.</li>
@@ -192,7 +162,7 @@ const stacks = [
           </section>
 
           <section id="database" class="doc-segment">
-            <span class="doc-segment-tag">02 · database</span>
+            <span class="doc-segment-tag">03 · database</span>
             <h2>Database</h2>
             <p>The databases Vandeon can set up and run for your app today.</p>
 

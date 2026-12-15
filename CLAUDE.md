@@ -28,7 +28,7 @@ npm run preview
 | `src/layouts/Base.astro` | `<head>`, Google Fonts, and the reveal-on-scroll script. |
 | `src/pages/index.astro` | Landing page (hero, right-sized, who it's for, CTA). |
 | `src/pages/pricing.astro` | Pricing page (beta plans + FAQ). Plan data lives in `src/consts.js` (`PLANS`, `FAQS`). |
-| `src/pages/docs.astro` | Docs page, in two segments: Technology (platforms + app stacks) and Database. Lists only what works today, from `vd-mono/SUPPORTED_STACKS.md` and the app's code; update it when the app's support changes. |
+| `src/pages/docs.astro` | Docs page: an overview paragraph, then three segments: Code hosting, Technology (app stacks) and Database. Lists only what works today, from `vd-mono/SUPPORTED_STACKS.md` and the app's code; update it when the app's support changes. |
 | `src/pages/contact.astro` | Contact page (who should reach out: customers, cloud providers, businesses; then email + LinkedIn cards). Values from `CONTACT_EMAIL` and `LINKS.linkedin` in `src/consts.js`. |
 | `src/pages/_follow.astro` | Follow page (social cards) — hidden. |
 | `src/components/` | `Nav`, `Footer`, `SocialCard`, `FitMeter`, `AppLink` (static) + `HeroViz.jsx` (island). |
