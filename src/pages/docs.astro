@@ -99,6 +99,31 @@ const parts = [
               Add a <code>Dockerfile</code> to the repo root to deploy any language or framework. It takes priority over
               the other stacks, and Vandeon starts the image's own <code>CMD</code> with your env vars.
             </p>
+            <p>When you set up your Dockerfile:</p>
+            <ul>
+              <li>
+                <strong>Listen on <code>0.0.0.0</code>.</strong> Set your app to listen on <code>0.0.0.0</code> inside
+                the container, not <code>127.0.0.1</code> or <code>localhost</code>, so it can be reached from outside
+                the container.
+              </li>
+              <li>
+                <strong>Keep your server running.</strong> Make your <code>CMD</code> start your server and keep it running
+                in the foreground, for example <code>CMD ["node", "server.js"]</code>. A command that finishes (such as a
+                build or migration step) or starts the server in the background stops the container. Put build steps in
+                <code>RUN</code>, and run one-off tasks before the server with <code>&amp;&amp; exec</code>, for example
+                <code>CMD ["sh", "-c", "npx prisma migrate deploy &amp;&amp; exec node server.js"]</code>.
+              </li>
+              <li>
+                <strong>Answer on <code>/</code>.</strong> Your app should respond to a request on <code>/</code> with any
+                status below 500 within 10 minutes of starting. A 404 is fine.
+              </li>
+              <li>
+                <strong>Read env vars when the app runs.</strong> Your env vars are available when the container runs,
+                not during <code>docker build</code>, so read them in your app rather than through <code>ARG</code>. If
+                your Dockerfile copies the whole repo (<code>COPY . .</code>), add <code>.env</code> to
+                <code>.dockerignore</code> so your env vars aren't baked into the image.
+              </li>
+            </ul>
 
             <h3 id="nodejs">Node.js</h3>
             <p>
