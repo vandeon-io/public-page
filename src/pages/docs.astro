@@ -96,30 +96,28 @@ const parts = [
 
             <h3 id="docker">Docker</h3>
             <p>
-              Found by a <code>Dockerfile</code> in the repo root, which takes priority over the other stacks. Use it to
-              deploy any language or framework.
+              Add a <code>Dockerfile</code> to the repo root to deploy any language or framework. It takes priority over
+              the other stacks, and Vandeon starts the image's own <code>CMD</code> with your env vars.
             </p>
-            <ul>
-              <li>Built with <code>docker build -t $APP_NAME .</code> and started with the image's own <code>CMD</code>, with your env vars.</li>
-              <li>The app's port inside the container is your <code>PORT</code> if you set one, else the image's first <code>EXPOSE</code>, else the port Vandeon gives. If the app listens on another port, Vandeon finds it and uses that one.</li>
-              <li>Listen on <code>0.0.0.0</code> inside the container. The container is published on <code>127.0.0.1</code> and reached through nginx, like every other stack.</li>
-            </ul>
 
             <h3 id="nodejs">Node.js</h3>
-            <p>Runs on Node.js LTS with npm.</p>
+            <p>
+              Runs on Node.js LTS. Every Node.js app needs a <code>package.json</code> in the repo root, with these
+              scripts:
+            </p>
             <div class="doc-table-wrap">
               <table class="doc-table">
-                <thead><tr><th>Type</th><th>Build</th><th>Start</th></tr></thead>
+                <thead><tr><th>Type</th><th><code>build</code> script</th><th><code>start</code> script</th></tr></thead>
                 <tbody>
-                  <tr><td>Plain Node (Express, Fastify, …)</td><td><code>npm install</code>, then <code>npm run build</code> if there's a build script</td><td><code>npm start</code></td></tr>
-                  <tr><td>Next.js</td><td><code>npm install</code>, <code>npm run build</code></td><td><code>npm start</code></td></tr>
-                  <tr><td>Remix</td><td><code>npm install</code>, <code>npm run build</code></td><td><code>npm start</code></td></tr>
-                  <tr><td>Vite (static site)</td><td><code>npm install</code>, <code>npm run build</code></td><td>nginx serves <code>dist/</code></td></tr>
+                  <tr><td>Plain Node (Express, Fastify, …)</td><td>If your app has a build step</td><td>Required, or a <code>server.js</code> in the repo root</td></tr>
+                  <tr><td>Next.js</td><td>Required</td><td>Required</td></tr>
+                  <tr><td>Remix</td><td>Required</td><td>Required</td></tr>
+                  <tr><td>Vite (static site)</td><td>Required</td><td>Not needed</td></tr>
                 </tbody>
               </table>
             </div>
             <ul>
-              <li>Apps other than Vite need a <code>start</code> script, or a <code>server.js</code> in the repo root.</li>
+              <li>Apps other than Vite sites run with <code>npm start</code>.</li>
               <li>Next.js and Vite apps are rebuilt when env vars change, since they bake them in at build time.</li>
             </ul>
 
