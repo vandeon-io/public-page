@@ -1,0 +1,181 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+// Source for "Supported tech": vd-mono/SUPPORTED_STACKS.md (app stacks) and the
+// vd-mono code (Vercel, PostgreSQL, connected accounts). Lists only what works
+// today; keep it in step when the app's support changes.
+const toc = [
+  { id: 'at-a-glance', label: 'At a glance' },
+  { id: 'how-it-reads', label: 'How Vandeon reads your repo' },
+  { id: 'docker', label: 'Docker' },
+  { id: 'nodejs', label: 'Node.js' },
+  { id: 'python', label: 'Python (FastAPI)' },
+  { id: 'ports-env', label: 'Ports and env vars' },
+  { id: 'vercel', label: 'Vercel' },
+  { id: 'postgresql', label: 'PostgreSQL' },
+];
+
+const glance = [
+  { k: 'code', t: 'GitHub', b: 'Vandeon deploys from your repositories, at the exact commit you choose.' },
+  { k: 'servers', t: 'DigitalOcean', b: 'Apps and databases run on servers (droplets) in your own account.' },
+  { k: 'web apps', t: 'Vercel', b: 'Web apps can deploy to a Vercel project in your own account.' },
+  { k: 'domains', t: 'Cloudflare', b: "Vandeon sets your domain's records in Cloudflare, or you point your own DNS." },
+  { k: 'app stacks', t: 'Docker · Node.js · Python', b: 'Any app with a Dockerfile, Node.js apps, and FastAPI apps.' },
+  { k: 'databases', t: 'PostgreSQL', b: 'Runs on a server in your account, private to your project by default.' },
+];
+---
+<Base
+  title="Vandeon docs — supported tech"
+  description="What Vandeon supports today: GitHub, DigitalOcean, Vercel and Cloudflare; Docker, Node.js (Express, Next.js, Remix, Vite) and Python FastAPI apps; PostgreSQL databases."
+>
+  <div data-screen-label="05 Docs">
+    <div class="wrap">
+      <Nav current="docs" />
+
+      <header class="page-head reveal in">
+        <span class="kbd-tag"><span class="kbd-dot"></span> docs</span>
+        <h1 class="page-h">Vandeon <em>docs.</em></h1>
+        <p class="page-sub">How Vandeon works with your code, your hosting and your data.</p>
+      </header>
+
+      <div class="docs reveal in">
+        <nav class="docs-toc" aria-label="On this page">
+          <a class="docs-toc-h" href="#supported-tech">Supported tech</a>
+          {toc.map((t) => <a href={`#${t.id}`}>{t.label}</a>)}
+        </nav>
+
+        <article class="doc">
+          <section id="supported-tech">
+            <h2>Supported tech</h2>
+            <p>What Vandeon can connect to, deploy and run today.</p>
+
+            <h3 id="at-a-glance">At a glance</h3>
+            <div class="doc-glance">
+              {glance.map((g) => (
+                <div class="doc-glance-item">
+                  <span class="doc-glance-k">{g.k}</span>
+                  <span class="doc-glance-t">{g.t}</span>
+                  <p>{g.b}</p>
+                </div>
+              ))}
+            </div>
+
+            <h3 id="how-it-reads">How Vandeon reads your repo</h3>
+            <p>
+              Before each deploy, Vandeon reads your repo on GitHub at the commit it's about to deploy and works out
+              how to build and start it. You see this plan, the <strong>run recipe</strong>, on the module's page before
+              the first deploy. Vandeon checks the repo before it creates any server.
+            </p>
+            <p>It looks at the files in the repo root, in this order. The first match wins, so a Dockerfile takes priority.</p>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead><tr><th>Order</th><th>Vandeon finds</th><th>Stack</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td><code>Dockerfile</code></td><td>Docker</td></tr>
+                  <tr><td>2</td><td><code>package.json</code></td><td>Node.js</td></tr>
+                  <tr><td>3</td><td><code>requirements.txt</code>, <code>Pipfile</code> or <code>uv.lock</code>, with <code>fastapi</code> as a dependency</td><td>Python (FastAPI)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="docker">Docker</h3>
+            <p>Found by a <code>Dockerfile</code> in the repo root. Use it to deploy any language or framework.</p>
+            <ul>
+              <li>Built with <code>docker build -t $APP_NAME .</code> and started with the image's own <code>CMD</code>, with your env vars.</li>
+              <li>The app's port inside the container is your <code>PORT</code> if you set one, else the image's first <code>EXPOSE</code>, else the port Vandeon gives. If the app listens on another port, Vandeon finds it and uses that one.</li>
+              <li>Listen on <code>0.0.0.0</code> inside the container. The container is published on <code>127.0.0.1</code> and reached through nginx, like every other stack.</li>
+            </ul>
+
+            <h3 id="nodejs">Node.js</h3>
+            <p>Found by <code>package.json</code>. Runs on Node.js LTS with npm.</p>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead><tr><th>Type</th><th>Found by</th><th>Build</th><th>Start</th></tr></thead>
+                <tbody>
+                  <tr><td>Plain Node (Express, Fastify, …)</td><td>none of the below</td><td><code>npm install</code>, then <code>npm run build</code> if there's a build script</td><td><code>npm start</code></td></tr>
+                  <tr><td>Next.js</td><td>a <code>next</code> dependency</td><td><code>npm install</code>, <code>npm run build</code></td><td><code>npm start</code></td></tr>
+                  <tr><td>Remix</td><td>an <code>@remix-run/*</code> dependency</td><td><code>npm install</code>, <code>npm run build</code></td><td><code>npm start</code></td></tr>
+                  <tr><td>Vite (static site)</td><td>a <code>vite</code> dependency</td><td><code>npm install</code>, <code>npm run build</code></td><td>nginx serves <code>dist/</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul>
+              <li>Apps other than Vite need a <code>start</code> script, or a <code>server.js</code> in the repo root.</li>
+              <li>Next.js and Vite apps are rebuilt when env vars change, since they bake them in at build time.</li>
+            </ul>
+
+            <h3 id="python">Python (FastAPI)</h3>
+            <p>
+              Found by <code>requirements.txt</code>, <code>Pipfile</code> or <code>uv.lock</code>, with <code>fastapi</code>
+              in the dependencies. Runs with <code>fastapi run --host 0.0.0.0 --port $PORT</code>. If a repo has more than
+              one of these files, the most exact one is used:
+            </p>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead><tr><th>Order</th><th>Package manager</th><th>Found by</th><th>Installs with</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>uv</td><td><code>uv.lock</code></td><td><code>uv sync --frozen</code></td></tr>
+                  <tr><td>2</td><td>pipenv</td><td><code>Pipfile</code> + <code>Pipfile.lock</code></td><td><code>pipenv sync</code> (exact lock)</td></tr>
+                  <tr><td>3</td><td>pip</td><td><code>requirements.txt</code></td><td><code>pip install -r</code></td></tr>
+                  <tr><td>4</td><td>pipenv</td><td><code>Pipfile</code> (no lock)</td><td><code>pipenv install</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Vandeon finds your app in this order:</p>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead><tr><th>Order</th><th>Where</th><th>Example</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td><code>entrypoint</code> under <code>[tool.fastapi]</code> in <code>pyproject.toml</code></td><td><code>shop.server:app</code></td></tr>
+                  <tr><td>2</td><td>The first of <code>main.py</code>, <code>app.py</code>, <code>api.py</code>, <code>app/main.py</code>, <code>app/app.py</code>, <code>app/api.py</code></td><td><code>app/main.py</code></td></tr>
+                  <tr><td>3</td><td>The one file in the repo that creates the app (<code>FastAPI(</code>), tests excluded</td><td><code>src/shop/server.py</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="ports-env">Ports and env vars</h3>
+            <ul>
+              <li>
+                Listen on the port in the <code>PORT</code> environment variable. Node.js and Python apps get Vandeon's own
+                port there, so an update starts the new version beside the old one with zero downtime. Docker apps keep
+                your <code>PORT</code>.
+              </li>
+              <li>
+                An app that listens on a port set in its code still works: Vandeon finds the port and shows a warning on
+                the module page, and each update restarts it in place, with a few seconds of downtime.
+              </li>
+              <li>
+                Env vars you set in Vandeon reach your app as environment variables on every stack, so it reads them
+                directly (<code>process.env</code>, <code>os.environ</code>). No <code>.env</code> file needed.
+              </li>
+            </ul>
+
+            <h3 id="vercel">Vercel</h3>
+            <p>
+              Web apps can deploy to a Vercel project in your own Vercel account. Vercel detects the framework (Next.js,
+              Vite, Remix and others) and builds the app.
+            </p>
+            <ul>
+              <li>Vandeon creates the project and deploys the exact commit you choose, so an update can be undone.</li>
+              <li>Env vars you set in Vandeon go to Vercel first, and are saved in Vandeon once Vercel accepts them. Its next build uses them.</li>
+            </ul>
+
+            <h3 id="postgresql">PostgreSQL</h3>
+            <p>Databases run PostgreSQL on a DigitalOcean server in your account.</p>
+            <ul>
+              <li>Private by default: only your project's servers in the same region reach it, over the private network. You can make it public.</li>
+              <li>
+                Vandeon shows its connection details (<code>DATABASE_URL</code>, <code>DB_HOST</code>, <code>DB_PORT</code>,
+                <code>DB_NAME</code>, <code>DB_USER</code>, <code>DB_PASSWORD</code>), ready to add to an app's env vars.
+              </li>
+            </ul>
+          </section>
+        </article>
+      </div>
+
+      <Footer />
+    </div>
+  </div>
+</Base>

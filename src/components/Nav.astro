@@ -1,6 +1,6 @@
 ---
 import AppLink from './AppLink.astro';
-// current: 'product' | 'pricing' | 'contact' | 'follow' — marks the active link
+// current: 'product' | 'pricing' | 'docs' | 'contact' | 'follow' — marks the active link
 const { current } = Astro.props;
 ---
 <nav class="nav">
@@ -18,6 +18,7 @@ const { current } = Astro.props;
   <div class="nav-links">
     <a class={'nav-link hide-sm' + (current === 'product' ? ' is-current' : '')} href="/#how">product</a>
     <a class={'nav-link' + (current === 'pricing' ? ' is-current' : '')} href="/pricing">pricing</a>
+    <a class={'nav-link hide-sm' + (current === 'docs' ? ' is-current' : '')} href="/docs">docs</a>
     <a class={'nav-link' + (current === 'contact' ? ' is-current' : '')} href="/contact">contact</a>
     {/* follow page hidden until the LinkedIn/Telegram channels are live — re-enable to restore */}
     {/* <a class={'nav-link' + (current === 'follow' ? ' is-current' : '')} href="/follow">follow</a> */}
