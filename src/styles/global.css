@@ -421,9 +421,32 @@ a.social:hover .social-go { color: var(--accent); transform: translateX(2px); }
   background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-sm);
   padding: 1px 5px; overflow-wrap: anywhere;
 }
-/* overview paragraph, then each segment (code hosting, technology, database)
-   opens with a numbered tag; segments are separated by a dashed rule */
-.doc .doc-intro { font-size: 17px; line-height: 1.6; margin: 0 0 56px; padding-bottom: 40px; border-bottom: 1px dashed var(--line); }
+/* overview (title + a three-card map with arrows), then each segment (code
+   hosting, technology, database) opens with a numbered tag; segments are
+   separated by a dashed rule */
+.doc-overview { margin: 0 0 56px; padding-bottom: 56px; border-bottom: 1px dashed var(--line); }
+.doc-map {
+  list-style: none; margin: 20px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--line); border: 1px solid var(--line);
+}
+.doc-map-item { position: relative; background: var(--bg-card); }
+.doc-map-item a {
+  display: flex; flex-direction: column; gap: 8px; height: 100%;
+  padding: 24px 22px; transition: background var(--t-base);
+}
+.doc-map-item a:hover { background: var(--bg); }
+/* the arrow between cards: a small tile sitting on the shared hairline */
+.doc-map-item + .doc-map-item::before {
+  content: '→'; position: absolute; z-index: 1;
+  left: -12px; top: 50%; transform: translateY(-50%);
+  width: 22px; height: 22px; display: grid; place-items: center;
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  font-family: var(--mono); font-size: 12px; color: var(--accent);
+}
+.doc-map-k { font-family: var(--mono); font-size: 11.5px; color: var(--fg-dimmer); letter-spacing: 0.04em; }
+.doc-map-t { font-size: 18px; font-weight: 500; letter-spacing: -0.015em; color: var(--fg); }
+.doc-map-b { font-size: 14px; line-height: 1.5; color: var(--fg-dim); text-wrap: pretty; }
 .doc-segment + .doc-segment { margin-top: 88px; padding-top: 56px; border-top: 1px dashed var(--line); }
 .doc-segment-tag { display: block; font-family: var(--mono); font-size: 12px; color: var(--fg-dimmer); letter-spacing: 0.04em; margin-bottom: 10px; }
 .doc-table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--bg-card); margin: 0 0 16px; }
@@ -491,7 +514,9 @@ a.social { cursor: pointer; }
   .social { min-height: 0; padding: 28px 24px 26px; }
   .contact-card { padding: 28px 24px 26px; }
   .contact-section { padding-bottom: 56px; }
-  .doc .doc-intro { font-size: 16px; margin-bottom: 44px; padding-bottom: 32px; }
+  .doc-overview { margin-bottom: 44px; padding-bottom: 44px; }
+  .doc-map { grid-template-columns: 1fr; }
+  .doc-map-item + .doc-map-item::before { content: '↓'; left: 50%; top: -12px; transform: translateX(-50%); }
   .docs { padding-bottom: 56px; }
   .doc-segment + .doc-segment { margin-top: 64px; padding-top: 44px; }
 }

@@ -7,6 +7,7 @@ import Footer from '../components/Footer.astro';
 // (GitHub, Vercel, PostgreSQL). Lists only what works today; keep it in step
 // when the app's support changes.
 const toc = [
+  { id: 'overview', label: 'Overview', items: [] },
   {
     id: 'code-hosting', label: 'Code hosting',
     items: [{ id: 'github', label: 'GitHub' }],
@@ -25,6 +26,14 @@ const toc = [
     id: 'database', label: 'Database',
     items: [{ id: 'postgresql', label: 'PostgreSQL' }],
   },
+];
+
+// The overview diagram: the three segments, in the order code flows through them.
+const parts = [
+  { id: 'code-hosting', k: '01 · code hosting', t: 'GitHub', b: "Where Vandeon gets your app's code." },
+  //   keeps each "·" with the word before it, so a wrap never starts a line with "·"
+  { id: 'technology', k: '02 · technology', t: 'Docker · Node.js · FastAPI', b: 'The app stacks Vandeon builds and runs, on DigitalOcean or Vercel.' },
+  { id: 'database', k: '03 · database', t: 'PostgreSQL', b: 'The database Vandeon sets up and runs for your app.' },
 ];
 ---
 <Base
@@ -52,11 +61,21 @@ const toc = [
         </nav>
 
         <article class="doc">
-          <p class="doc-intro">
-            This doc covers what Vandeon supports today, in three parts. <strong>Code hosting</strong> is where Vandeon
-            gets your app's code. <strong>Technology</strong> is the app stacks it can build and run, and where they run.
-            <strong>Database</strong> is the databases it can set up and run for your app.
-          </p>
+          <section id="overview" class="doc-overview">
+            <h2>Overview</h2>
+            <p>This doc covers what Vandeon supports today, in three parts:</p>
+            <ol class="doc-map">
+              {parts.map((p) => (
+                <li class="doc-map-item">
+                  <a href={`#${p.id}`}>
+                    <span class="doc-map-k">{p.k}</span>
+                    <span class="doc-map-t">{p.t}</span>
+                    <span class="doc-map-b">{p.b}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </section>
 
           <section id="code-hosting" class="doc-segment">
             <span class="doc-segment-tag">01 · code hosting</span>
