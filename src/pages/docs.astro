@@ -106,15 +106,15 @@ const parts = [
             </ul>
 
             <h3 id="nodejs">Node.js</h3>
-            <p>Found by <code>package.json</code>. Runs on Node.js LTS with npm.</p>
+            <p>Runs on Node.js LTS with npm.</p>
             <div class="doc-table-wrap">
               <table class="doc-table">
-                <thead><tr><th>Type</th><th>Found by</th><th>Build</th><th>Start</th></tr></thead>
+                <thead><tr><th>Type</th><th>Build</th><th>Start</th></tr></thead>
                 <tbody>
-                  <tr><td>Plain Node (Express, Fastify, …)</td><td>none of the below</td><td><code>npm install</code>, then <code>npm run build</code> if there's a build script</td><td><code>npm start</code></td></tr>
-                  <tr><td>Next.js</td><td>a <code>next</code> dependency</td><td><code>npm install</code>, <code>npm run build</code></td><td><code>npm start</code></td></tr>
-                  <tr><td>Remix</td><td>an <code>@remix-run/*</code> dependency</td><td><code>npm install</code>, <code>npm run build</code></td><td><code>npm start</code></td></tr>
-                  <tr><td>Vite (static site)</td><td>a <code>vite</code> dependency</td><td><code>npm install</code>, <code>npm run build</code></td><td>nginx serves <code>dist/</code></td></tr>
+                  <tr><td>Plain Node (Express, Fastify, …)</td><td><code>npm install</code>, then <code>npm run build</code> if there's a build script</td><td><code>npm start</code></td></tr>
+                  <tr><td>Next.js</td><td><code>npm install</code>, <code>npm run build</code></td><td><code>npm start</code></td></tr>
+                  <tr><td>Remix</td><td><code>npm install</code>, <code>npm run build</code></td><td><code>npm start</code></td></tr>
+                  <tr><td>Vite (static site)</td><td><code>npm install</code>, <code>npm run build</code></td><td>nginx serves <code>dist/</code></td></tr>
                 </tbody>
               </table>
             </div>
@@ -124,33 +124,18 @@ const parts = [
             </ul>
 
             <h3 id="python">Python (FastAPI)</h3>
-            <p>
-              Found by <code>requirements.txt</code>, <code>Pipfile</code> or <code>uv.lock</code>, with <code>fastapi</code>
-              in the dependencies. Runs with <code>fastapi run --host 0.0.0.0 --port $PORT</code>. If a repo has more than
-              one of these files, the most exact one is used:
-            </p>
-            <div class="doc-table-wrap">
-              <table class="doc-table">
-                <thead><tr><th>Order</th><th>Package manager</th><th>Found by</th><th>Installs with</th></tr></thead>
-                <tbody>
-                  <tr><td>1</td><td>uv</td><td><code>uv.lock</code></td><td><code>uv sync --frozen</code></td></tr>
-                  <tr><td>2</td><td>pipenv</td><td><code>Pipfile</code> + <code>Pipfile.lock</code></td><td><code>pipenv sync</code> (exact lock)</td></tr>
-                  <tr><td>3</td><td>pip</td><td><code>requirements.txt</code></td><td><code>pip install -r</code></td></tr>
-                  <tr><td>4</td><td>pipenv</td><td><code>Pipfile</code> (no lock)</td><td><code>pipenv install</code></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p>Vandeon finds your app in this order:</p>
-            <div class="doc-table-wrap">
-              <table class="doc-table">
-                <thead><tr><th>Order</th><th>Where</th><th>Example</th></tr></thead>
-                <tbody>
-                  <tr><td>1</td><td><code>entrypoint</code> under <code>[tool.fastapi]</code> in <code>pyproject.toml</code></td><td><code>shop.server:app</code></td></tr>
-                  <tr><td>2</td><td>The first of <code>main.py</code>, <code>app.py</code>, <code>api.py</code>, <code>app/main.py</code>, <code>app/app.py</code>, <code>app/api.py</code></td><td><code>app/main.py</code></td></tr>
-                  <tr><td>3</td><td>The one file in the repo that creates the app (<code>FastAPI(</code>), tests excluded</td><td><code>src/shop/server.py</code></td></tr>
-                </tbody>
-              </table>
-            </div>
+            <p>Vandeon supports Python apps built with FastAPI. Your repo needs:</p>
+            <ul>
+              <li>
+                One of <code>requirements.txt</code>, <code>Pipfile</code> or <code>uv.lock</code> in the repo root, with
+                <code>fastapi</code> as a dependency.
+              </li>
+              <li>
+                Your app in <code>main.py</code>, <code>app.py</code> or <code>api.py</code>, in the repo root or an
+                <code>app/</code> folder, or set as the <code>entrypoint</code> under <code>[tool.fastapi]</code> in
+                <code>pyproject.toml</code>. Otherwise, Vandeon uses the one file that creates the app with <code>FastAPI(</code>.
+              </li>
+            </ul>
 
             <h3 id="ports-env">Ports and env vars</h3>
             <ul>
