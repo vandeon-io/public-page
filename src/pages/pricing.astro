@@ -74,6 +74,7 @@ const pct = Math.round(ANNUAL_DISCOUNT * 100);
               <ul class="plan-feats">
                 {custom.features.map((f) => <li>{f}</li>)}
               </ul>
+              <a class="btn btn-ghost" href={`mailto:${CONTACT_EMAIL}?subject=Custom%20plan`}>let's talk <span class="btn-arrow">→</span></a>
             </article>
             <div class="contact-card is-main">
               <span class="contact-label">get in touch</span>
@@ -81,9 +82,6 @@ const pct = Math.round(ANNUAL_DISCOUNT * 100);
               <p class="contact-desc">
                 Tell us about your business and which limits you need raised. We'll put together a plan that fits.
               </p>
-              <div class="contact-actions">
-                <a class="btn btn-primary" href={`mailto:${CONTACT_EMAIL}?subject=Custom%20plan`}>email us <span class="btn-arrow">→</span></a>
-              </div>
             </div>
           </div>
         </section>
