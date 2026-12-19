@@ -3,8 +3,11 @@ import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import AppLink from '../components/AppLink.astro';
-import { PLANS, FAQS, ANNUAL_DISCOUNT } from '../consts.js';
+import { PLANS, FAQS, ANNUAL_DISCOUNT, CONTACT_EMAIL } from '../consts.js';
 
+// Priced plans sit side by side at the top; Custom gets its own section below.
+const priced = PLANS.filter((p) => p.monthly != null);
+const custom = PLANS.find((p) => p.id === 'custom');
 const yearly = (m) => Math.round(m * (1 - ANNUAL_DISCOUNT));
 const pct = Math.round(ANNUAL_DISCOUNT * 100);
 ---
@@ -26,20 +29,13 @@ const pct = Math.round(ANNUAL_DISCOUNT * 100);
 
       <section class="plans-section reveal in">
         <div class="plans">
-          {PLANS.map((p) => (
+          {priced.map((p) => (
             <article class={'plan' + (p.featured ? ' is-featured' : '')}>
               <span class="plan-name">{p.name}</span>
-              {p.monthly != null ? (
-                <div>
-                  <div class="plan-price">${p.monthly}<span>/ month</span></div>
-                  <div class="plan-yearly">or ${yearly(p.monthly)}/month billed yearly</div>
-                </div>
-              ) : (
-                <div>
-                  <div class="plan-price">Let's talk</div>
-                  <div class="plan-yearly">priced per company</div>
-                </div>
-              )}
+              <div>
+                <div class="plan-price">${p.monthly}<span>/ month</span></div>
+                <div class="plan-yearly">or ${yearly(p.monthly)}/month billed yearly</div>
+              </div>
               <p class="plan-desc">{p.who}</p>
               <ul class="plan-limits">
                 {p.limits.map((l) => <li>{l}</li>)}
@@ -56,6 +52,42 @@ const pct = Math.round(ANNUAL_DISCOUNT * 100);
         </div>
         <p class="plans-note">All prices in USD and set for the beta. Paying yearly saves {pct}%.</p>
       </section>
+
+      {custom && (
+        <section class="section" id="custom">
+          <div class="sect-head reveal">
+            <span class="sect-tag">§ custom plan</span>
+            <h2 class="sect-h">Need more than Enterprise?</h2>
+          </div>
+          <div class="custom-plan reveal">
+            <article class="plan">
+              <span class="plan-name">{custom.name}</span>
+              <div>
+                <div class="plan-price">Let's talk</div>
+                <div class="plan-yearly">priced per company</div>
+              </div>
+              <p class="plan-desc">{custom.who}</p>
+              <ul class="plan-limits">
+                {custom.limits.map((l) => <li>{l}</li>)}
+              </ul>
+              <span class="plan-lead">{custom.lead}</span>
+              <ul class="plan-feats">
+                {custom.features.map((f) => <li>{f}</li>)}
+              </ul>
+            </article>
+            <div class="contact-card is-main">
+              <span class="contact-label">get in touch</span>
+              <a class="contact-value" href={`mailto:${CONTACT_EMAIL}?subject=Custom%20plan`}>{CONTACT_EMAIL}</a>
+              <p class="contact-desc">
+                Tell us about your business and which limits you need raised. We'll put together a plan that fits.
+              </p>
+              <div class="contact-actions">
+                <a class="btn btn-primary" href={`mailto:${CONTACT_EMAIL}?subject=Custom%20plan`}>email us <span class="btn-arrow">→</span></a>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section class="section" id="faq">
         <div class="sect-head reveal">

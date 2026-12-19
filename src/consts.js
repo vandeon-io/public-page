@@ -67,7 +67,7 @@ export const PLANS = [
     limits: ['Apps, parts and copies set to fit', 'Log and backup retention set to fit'],
     lead: 'Everything in Enterprise, plus',
     features: ['Limits negotiated per company', 'Billing terms confirmed per deal'],
-    cta: null, href: null, featured: false, // no contact route during the beta
+    cta: null, href: null, featured: false, // own section on /pricing, reached by email
   },
 ];
 
